@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Selamat Tahun Baru 2027, My Special Person</title>
+  <title>Selamat Tahun Baru 2027, Sayang</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Cormorant Garamond, Playfair Display & Plus Jakarta Sans -->
@@ -304,8 +304,65 @@
 
         <!-- Expand/Settings toggle -->
         <button
+          id="togglePlayerMore"
+          aria-label="Pengaturan Musik"
+          class="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center text-champagne/80 transition cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Expanded controls -->
+      <div id="playerMore" class="hidden mt-3 pt-3 border-t border-white/10 space-y-2.5">
+        <div class="flex items-center gap-2">
+          <span class="text-[10px] text-champagne/70 w-10">Volume</span>
+          <input
+            id="volumeSlider"
+            type="range"
+            min="0"
+            max="1"
+            step="0.01"
+            value="0.45"
+            class="flex-1 accent-[#e6c78b] h-1.5 bg-white/15 rounded-lg cursor-pointer"
+          />
+        </div>
+
+        <div class="grid grid-cols-3 gap-1.5">
+          <button data-track="0" class="track-btn text-[10px] py-1.5 px-2 rounded-lg bg-champagne/20 text-champagne-light border border-champagne/40 truncate cursor-pointer">Malam Baru</button>
+          <button data-track="1" class="track-btn text-[10px] py-1.5 px-2 rounded-lg bg-white/5 text-white/75 border border-white/10 hover:border-champagne/30 truncate cursor-pointer">Alunan Rindu</button>
+          <button data-track="2" class="track-btn text-[10px] py-1.5 px-2 rounded-lg bg-white/5 text-white/75 border border-white/10 hover:border-champagne/30 truncate cursor-pointer">Harapan 2027</button>
+        </div>
+
+        <label class="flex items-center justify-center gap-2 w-full py-1.5 px-3 rounded-lg bg-white/5 hover:bg-white/10 border border-dashed border-champagne/40 text-[11px] text-champagne-light cursor-pointer transition">
+          <span>🎵 Upload Lagu Sendiri (.mp3)</span>
+          <input id="customAudioInput" type="file" accept="audio/*" class="hidden" />
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN CONTENT
+  ========================================================== -->
+  <div class="relative z-10">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 backdrop-blur-md bg-[#050814]/55 border-b border-white/5">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+        <a href="#hero" class="font-serif text-lg sm:text-xl italic text-champagne-light tracking-wide">
+          Kita &amp; 2027
+        </a>
+        <nav class="hidden md:flex items-center gap-6 text-xs text-rosegold-soft/85">
+          <a href="#galeri" class="hover:text-champagne transition">Galeri</a>
+          <a href="#surat" class="hover:text-champagne transition">Surat</a>
+          <a href="#timeline" class="hover:text-champagne transition">Perjalanan</a>
+          <a href="#harapan" class="hover:text-champagne transition">Harapan</a>
+        </nav>
+        <button
           id="openEditModalBtn"
-          class="hidden text-xs px-3.5 py-2 rounded-full glass-card hover:bg-white/10 text-champagne-light border border-champagne/35 items-center gap-1.5 transition cursor-pointer"
+          class="text-xs px-3.5 py-2 rounded-full glass-card hover:bg-white/10 text-champagne-light border border-champagne/35 inline-flex items-center gap-1.5 transition cursor-pointer"
         >
           <span>✎</span>
           <span class="hidden sm:inline">Edit &amp; Upload Foto</span>
@@ -380,16 +437,16 @@
     </section>
 
     <!-- 4. GALERI KENANGAN 2026 (POLAROID) -->
-    <section id="galeri" class="max-w-7xl mx-auto px-4 sm:px-6 py-20">
+    <section id="galeri" class="max-w-6xl mx-auto px-4 sm:px-6 py-20">
       <div class="text-center mb-12">
         <p class="uppercase tracking-[0.3em] text-[11px] text-champagne/80 mb-2">Album Digital</p>
         <h3 class="font-serif text-4xl sm:text-5xl text-gold-shimmer font-semibold mb-3">Galeri Kenangan 2026</h3>
         <p class="text-sm text-rosegold-soft/80 max-w-lg mx-auto">
-          Dua belas potongan kecil dari perjalanan kita sepanjang tahun 2026 — dari Januari hingga Desember.
+          Potongan kecil dari perjalanan kita. Kamu bisa mengunggah foto asli kita dan mengubah setiap ceritanya lewat tombol <strong>Edit &amp; Upload Foto</strong>.
         </p>
       </div>
 
-      <div id="polaroidGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-7">
+      <div id="polaroidGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 sm:gap-8">
         <!-- Populated dynamically by JS -->
       </div>
     </section>
@@ -436,10 +493,17 @@
                   Kepada <span class="letterPartnerName">Sayang</span>,
                 </p>
                 <span class="text-xs text-[#7a5d4f]">31 Des 2026</span>
+              </div>
+              <div id="letterBody" class="font-serif text-lg sm:text-xl leading-relaxed text-[#352620] whitespace-pre-line"></div>
+              <div class="pt-4 flex items-center justify-between border-t border-[#d5bc92]/70">
+                <div>
+                  <p class="text-xs text-[#7a5d4f]">Dengan segenap cinta,</p>
+                  <p id="letterSenderName" class="font-serif italic text-2xl text-[#3b2820]">Aku</p>
+                </div>
                 <button
                   id="editLetterBtn"
                   type="button"
-                  class="hidden text-xs px-3.5 py-1.5 rounded-full bg-[#3b2820]/10 hover:bg-[#3b2820]/20 text-[#3b2820] transition cursor-pointer"
+                  class="text-xs px-3.5 py-1.5 rounded-full bg-[#3b2820]/10 hover:bg-[#3b2820]/20 text-[#3b2820] transition cursor-pointer"
                 >
                   ✎ Edit Surat
                 </button>
@@ -616,7 +680,7 @@
         <!-- Gallery Photo Editor -->
         <div>
           <div class="flex items-center justify-between mb-3">
-            <label class="text-xs text-champagne/85 font-medium">Foto Galeri &amp; Latar Belakang Slideshow (12 Foto)</label>
+            <label class="text-xs text-champagne/85 font-medium">Foto Galeri &amp; Latar Belakang Slideshow (6 Foto)</label>
             <button id="resetDataBtn" type="button" class="text-[11px] text-rosegold hover:underline cursor-pointer">Reset ke Default</button>
           </div>
           <div id="photoEditorList" class="space-y-3">
@@ -640,89 +704,22 @@
     /* =========================================================
        DEFAULT DATA & LOCALSTORAGE STATE
     ========================================================== */
-    const STORAGE_KEY = "newYearWish2027_v2";
+    const STORAGE_KEY = "newYearWish2027_v1";
 
-    const DEFAULT_MEMORIES = [
-      {
-        img: "foto1.jpg",
-        date: "Januari 2026",
-        caption: "Awal tahun yang hangat bersama kamu.",
-        tilt: "-2.2deg",
-      },
-      {
-        img: "foto2.jpg",
-        date: "Februari 2026",
-        caption: "Hari sederhana yang selalu bikin rindu.",
-        tilt: "1.8deg",
-      },
-      {
-        img: "foto3.jpg",
-        date: "Maret 2026",
-        caption: "Tawa paling lepas di bulan ini.",
-        tilt: "-1.5deg",
-      },
-      {
-        img: "foto4.jpg",
-        date: "April 2026",
-        caption: "Satu langkah kecil menuju banyak mimpi.",
-        tilt: "2.1deg",
-      },
-      {
-        img: "foto5.jpg",
-        date: "Mei 2026",
-        caption: "Terima kasih selalu ada di setiap waktu.",
-        tilt: "-1.9deg",
-      },
-      {
-        img: "foto6.jpg",
-        date: "Juni 2026",
-        caption: "Cerita pertengahan tahun yang tak terlupakan.",
-        tilt: "1.6deg",
-      },
-      {
-        img: "foto7.jpg",
-        date: "Juli 2026",
-        caption: "Setiap detik terasa lebih ringan bersamamu.",
-        tilt: "-2.0deg",
-      },
-      {
-        img: "foto8.jpg",
-        date: "Agustus 2026",
-        caption: "Momen favorit yang selalu ingin diulang.",
-        tilt: "2.3deg",
-      },
-      {
-        img: "foto9.jpg",
-        date: "September 2026",
-        caption: "Saling menguatkan di hari-hari yang ramai.",
-        tilt: "-1.6deg",
-      },
-      {
-        img: "foto10.jpg",
-        date: "Oktober 2026",
-        caption: "Tenang, hangat, dan selalu pulang ke kamu.",
-        tilt: "1.9deg",
-      },
-      {
-        img: "foto11.jpg",
-        date: "November 2026",
-        caption: "Menghitung hari menuju bab baru kita.",
-        tilt: "-2.1deg",
-      },
-      {
-        img: "foto12.jpg",
-        date: "Desember 2026",
-        caption: "Menutup 2026 dengan rasa syukur penuh.",
-        tilt: "1.7deg",
-      },
-    ];
-
-    const DEFAULT_PHOTOS = DEFAULT_MEMORIES.map((m) => ({
-      url: m.img,
-      caption: m.caption,
-      date: m.date,
-      tilt: m.tilt,
-    }));
+    const DEFAULT_PHOTOS = [
+      { img: "foto1.jpg", date: "Januari 2026", caption: "Awal tahun yang hangat bersama kamu." },
+  { img: "foto2.jpg", date: "Februari 2026", caption: "Hari sederhana yang selalu bikin rindu." },
+  { img: "foto3.jpg", date: "Maret 2026", caption: "Tawa paling lepas di bulan ini." },
+  { img: "foto4.jpg", date: "April 2026", caption: "Satu langkah kecil menuju banyak mimpi." },
+  { img: "foto5.jpg", date: "Mei 2026", caption: "Terima kasih selalu ada di setiap waktu." },
+  { img: "foto6.jpg", date: "Juni 2026", caption: "Cerita pertengahan tahun yang tak terlupakan." },
+  { img: "foto7.jpg", date: "Juli 2026", caption: "Setiap detik terasa lebih ringan bersamamu." },
+  { img: "foto8.jpg", date: "Agustus 2026", caption: "Momen favorit yang selalu ingin diulang." },
+  { img: "foto9.jpg", date: "September 2026", caption: "Saling menguatkan di hari-hari yang ramai." },
+  { img: "foto10.jpg", date: "Oktober 2026", caption: "Tenang, hangat, dan selalu pulang ke kamu." },
+  { img: "foto11.jpg", date: "November 2026", caption: "Menghitung hari menuju bab baru kita." },
+  { img: "foto12.jpg", date: "Desember 2026", caption: "Menutup 2026 dengan rasa syukur penuh." }
+];
 
     const DEFAULT_STATE = {
       partnerName: "Sayang",
