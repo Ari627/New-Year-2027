@@ -803,7 +803,7 @@
       state.photos.forEach((photo, idx) => {
         const div = document.createElement("div");
         div.className = "bg-slide" + (idx === 0 ? " active" : "");
-        div.style.backgroundImage = `linear-gradient(135deg, rgba(59,15,34,0.6), rgba(7,11,24,0.75)), url('${photo.url}')`;
+        div.style.backgroundImage = `linear-gradient(135deg, rgba(59,15,34,0.6), rgba(7,11,24,0.75)), url('${photo.img}')`;
         container.appendChild(div);
       });
       currentSlideIdx = 0;
@@ -827,7 +827,7 @@
         card.innerHTML = `
           <div class="relative overflow-hidden rounded-[4px] aspect-[4/3] bg-gradient-to-br from-[#3b0f22] via-[#1c1a2e] to-[#0a0f22]">
             <img
-              src="${photo.url}"
+              src="${photo.img}"
               alt="${photo.caption}"
               class="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
               onerror="this.src='https://placehold.co/800x600/2b1322/e6c78b?text=Kenangan+2026';"
@@ -1348,7 +1348,7 @@
         row.className = "flex flex-col sm:flex-row gap-3 p-3 rounded-2xl bg-white/5 border border-white/10";
         row.innerHTML = `
           <div class="w-full sm:w-24 h-24 rounded-xl overflow-hidden bg-black/40 shrink-0 relative group">
-            <img id="previewImg-${idx}" src="${p.url}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/300x300/2b1322/e6c78b?text=Foto';" />
+            <img id="previewImg-${idx}" src="${p.img}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/300x300/2b1322/e6c78b?text=Foto';" />
             <label class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 flex items-center justify-center text-[10px] text-champagne-light cursor-pointer transition text-center px-1">
               Ganti Foto
               <input type="file" accept="image/*" data-photo-idx="${idx}" class="hidden photo-upload-input" />
@@ -1387,7 +1387,7 @@
           const idx = parseInt(input.dataset.photoIdx, 10);
           const reader = new FileReader();
           reader.onload = () => {
-            draftPhotos[idx].url = reader.result;
+            draftPhotos[idx].img = reader.result;
             const img = document.getElementById(`previewImg-${idx}`);
             if (img) img.src = reader.result;
           };
