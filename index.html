@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Selamat Tahun Baru 2027, Sayang</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond, Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: "#070b18",
+            "midnight-deep": "#04060e",
+            burgundy: "#3b0f22",
+            champagne: "#e6c78b",
+            "champagne-light": "#f7e7c4",
+            rosegold: "#d99b9b",
+            "rosegold-soft": "#f1cfcf",
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', '"Playfair Display"', "serif"],
+            display: ['"Playfair Display"', "serif"],
+            sans: ['"Plus Jakarta Sans"', "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    body {
+      background-color: #050814;
+      color: #f8f1e7;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Cross-fading full-screen background slideshow */
+    .bg-slide {
+      position: fixed;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 2.2s ease-in-out, transform 12s ease-out;
+      transform: scale(1.06);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .bg-slide.active {
+      opacity: 0.32;
+      transform: scale(1);
+    }
+
+    /* Cinematic midnight + velvet burgundy gradient overlay */
+    .ambient-overlay {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(120, 32, 62, 0.35), transparent 50%),
+        radial-gradient(circle at 80% 30%, rgba(230, 199, 139, 0.16), transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(69, 20, 44, 0.45), transparent 55%),
+        linear-gradient(180deg, rgba(4, 6, 14, 0.72) 0%, rgba(7, 11, 24, 0.84) 60%, rgba(4, 6, 14, 0.94) 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Canvas layer for stars, bokeh, fireworks & lanterns */
+    #skyCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Glassmorphism luxury card */
+    .glass-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.065), rgba(255, 255, 255, 0.02));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(230, 199, 139, 0.22);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .glass-card-strong {
+      background: linear-gradient(155deg, rgba(16, 20, 38, 0.88), rgba(36, 12, 24, 0.86));
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(230, 199, 139, 0.3);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Subtle gold shimmer text */
+    .text-gold-shimmer {
+      background: linear-gradient(90deg, #e6c78b 0%, #fff3d6 35%, #d99b9b 70%, #e6c78b 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 6s linear infinite;
+    }
+    @keyframes shimmer {
+      to {
+        background-position: 200% center;
+      }
+    }
+
+    /* Glowing button */
+    .btn-champagne {
+      background: linear-gradient(135deg, #e6c78b 0%, #d4a66a 50%, #c88b8b 100%);
+      color: #140c0a;
+      box-shadow: 0 8px 28px rgba(230, 199, 139, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    }
+    .btn-champagne:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 34px rgba(230, 199, 139, 0.48);
+      filter: brightness(1.06);
+    }
+    .btn-champagne:active {
+      transform: translateY(0px) scale(0.98);
+    }
+
+    /* Polaroid memory cards */
+    .polaroid {
+      background: #faf5ee;
+      color: #2c211d;
+      padding: 12px 12px 20px 12px;
+      border-radius: 6px;
+      box-shadow: 0 16px 35px rgba(0, 0, 0, 0.45);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+    }
+    .polaroid:hover {
+      transform: translateY(-10px) rotate(0deg) scale(1.03) !important;
+      box-shadow: 0 24px 48px rgba(230, 199, 139, 0.22), 0 14px 30px rgba(0, 0, 0, 0.6);
+      z-index: 20;
+    }
+
+    /* Music Equalizer Animation */
+    .eq-bar {
+      width: 3px;
+      border-radius: 999px;
+      background: linear-gradient(to top, #d99b9b, #f7e7c4);
+      animation: eqBounce 1.1s ease-in-out infinite;
+    }
+    .eq-paused .eq-bar {
+      animation-play-state: paused;
+      height: 5px !important;
+    }
+    .eq-bar:nth-child(1) { height: 10px; animation-delay: 0s; }
+    .eq-bar:nth-child(2) { height: 18px; animation-delay: 0.2s; }
+    .eq-bar:nth-child(3) { height: 13px; animation-delay: 0.4s; }
+    .eq-bar:nth-child(4) { height: 20px; animation-delay: 0.15s; }
+    @keyframes eqBounce {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+
+    /* Interactive Envelope */
+    .envelope-wrapper {
+      perspective: 1200px;
+    }
+    .envelope-flap {
+      transform-origin: top center;
+      transition: transform 0.85s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.3s ease;
+    }
+    .envelope-open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+    .envelope-letter {
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+    }
+    .wax-seal {
+      background: radial-gradient(circle at 35% 30%, #f5d89e, #c99b49 55%, #8c6323 100%);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), inset 0 2px 3px rgba(255, 255, 255, 0.45);
+      transition: transform 0.35s ease, opacity 0.45s ease;
+    }
+    .envelope-open .wax-seal {
+      transform: scale(0.75);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050814;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(230, 199, 139, 0.35);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(230, 199, 139, 0.6);
+    }
+
+    /* Float animation */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float-slow {
+      animation: floatSlow 5.5s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen selection:bg-champagne/30 selection:text-champagne-light">
+
+  <!-- Background Slideshow Layers -->
+  <div id="bgSlideshow" aria-hidden="true"></div>
+  <div class="ambient-overlay" aria-hidden="true"></div>
+  <canvas id="skyCanvas" aria-hidden="true"></canvas>
+
+  <!-- Toast Notification (replaces alert()) -->
+  <div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-[120] opacity-0 pointer-events-none transition-all duration-300 translate-y-[-10px]">
+    <div class="glass-card-strong px-5 py-2.5 rounded-full text-sm text-champagne-light border border-champagne/40 flex items-center gap-2 shadow-2xl">
+      <span id="toastIcon">✨</span>
+      <span id="toastMsg">Pesan tersimpan</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       1. OPENING / WELCOME OVERLAY
+  ========================================================== -->
+  <div id="welcomeOverlay" class="fixed inset-0 z-[100] flex items-center justify-center p-5 transition-all duration-1000">
+    <div class="absolute inset-0 bg-[#050814]/88 backdrop-blur-xl"></div>
+    <div class="relative z-10 max-w-xl w-full text-center glass-card-strong rounded-3xl p-8 sm:p-12 border border-champagne/35">
+      <p class="uppercase tracking-[0.35em] text-xs text-champagne/80 mb-4 font-medium">
+        31 Desember 2026 • Malam Pergantian Tahun
+      </p>
+      <div class="text-4xl mb-4 animate-float-slow">🥂✨</div>
+      <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-semibold text-gold-shimmer leading-tight mb-4">
+        Selamat Tahun Baru 2027, <span id="overlayPartnerName">Sayang</span>
+      </h1>
+      <p class="text-rosegold-soft/85 text-sm sm:text-base leading-relaxed max-w-md mx-auto mb-8 font-light">
+        Sebuah ruang kecil penuh kenangan, melodi lembut, dan doa baik untukmu—agar kita bisa melangkah ke tahun yang baru dengan hati yang sama hangatnya.
+      </p>
+      <button
+        id="enterBtn"
+        class="btn-champagne rounded-full px-8 py-4 text-sm sm:text-base font-semibold tracking-wide inline-flex items-center gap-2.5 cursor-pointer"
+      >
+        <span>Buka Kenangan &amp; Nyalakan Musik</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/>
+        </svg>
+      </button>
+      <p class="mt-5 text-[11px] text-champagne/55">
+        Tip: Klik di mana saja pada latar langit untuk menyalakan kembang api ✨
+      </p>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       2. FLOATING MUSIC PLAYER WIDGET
+  ========================================================== -->
+  <div id="musicPlayer" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50">
+    <div class="glass-card-strong rounded-2xl p-3 sm:p-3.5 w-[290px] sm:w-[320px] border border-champagne/30">
+      <div class="flex items-center gap-3">
+        <!-- Play/Pause button -->
+        <button
+          id="playPauseBtn"
+          aria-label="Play or Pause Music"
+          class="w-10 h-10 rounded-full btn-champagne flex items-center justify-center shrink-0 cursor-pointer"
+        >
+          <svg id="playIcon" class="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+          <svg id="pauseIcon" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M6 5h4v14H6zm8 0h4v14h-4z"/>
+          </svg>
+        </button>
+
+        <!-- Track Info & Equalizer -->
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center justify-between gap-2">
+            <p id="trackTitle" class="text-xs font-semibold text-champagne-light truncate">Melodi Malam Tahun Baru</p>
+            <div id="equalizer" class="flex items-end gap-0.5 h-5 eq-paused shrink-0" aria-hidden="true">
+              <div class="eq-bar"></div>
+              <div class="eq-bar"></div>
+              <div class="eq-bar"></div>
+              <div class="eq-bar"></div>
+            </div>
+          </div>
+          <p id="trackSub" class="text-[10px] text-rosegold-soft/75 truncate">Ambient Piano • Web Audio</p>
+        </div>
+
+        <!-- Expand/Settings toggle -->
+        <button
+          id="togglePlayerMore"
+          aria-label="Pengaturan Musik"
+          class="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center text-champagne/80 transition cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Expanded controls -->
+      <div id="playerMore" class="hidden mt-3 pt-3 border-t border-white/10 space-y-2.5">
+        <div class="flex items-center gap-2">
+          <span class="text-[10px] text-champagne/70 w-10">Volume</span>
+          <input
+            id="volumeSlider"
+            type="range"
+            min="0"
+            max="1"
+            step="0.01"
+            value="0.45"
+            class="flex-1 accent-[#e6c78b] h-1.5 bg-white/15 rounded-lg cursor-pointer"
+          />
+        </div>
+
+        <div class="grid grid-cols-3 gap-1.5">
+          <button data-track="0" class="track-btn text-[10px] py-1.5 px-2 rounded-lg bg-champagne/20 text-champagne-light border border-champagne/40 truncate cursor-pointer">Malam Baru</button>
+          <button data-track="1" class="track-btn text-[10px] py-1.5 px-2 rounded-lg bg-white/5 text-white/75 border border-white/10 hover:border-champagne/30 truncate cursor-pointer">Alunan Rindu</button>
+          <button data-track="2" class="track-btn text-[10px] py-1.5 px-2 rounded-lg bg-white/5 text-white/75 border border-white/10 hover:border-champagne/30 truncate cursor-pointer">Harapan 2027</button>
+        </div>
+
+        <label class="flex items-center justify-center gap-2 w-full py-1.5 px-3 rounded-lg bg-white/5 hover:bg-white/10 border border-dashed border-champagne/40 text-[11px] text-champagne-light cursor-pointer transition">
+          <span>🎵 Upload Lagu Sendiri (.mp3)</span>
+          <input id="customAudioInput" type="file" accept="audio/*" class="hidden" />
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN CONTENT
+  ========================================================== -->
+  <div class="relative z-10">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 backdrop-blur-md bg-[#050814]/55 border-b border-white/5">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+        <a href="#hero" class="font-serif text-lg sm:text-xl italic text-champagne-light tracking-wide">
+          Kita &amp; 2027
+        </a>
+        <nav class="hidden md:flex items-center gap-6 text-xs text-rosegold-soft/85">
+          <a href="#galeri" class="hover:text-champagne transition">Galeri</a>
+          <a href="#surat" class="hover:text-champagne transition">Surat</a>
+          <a href="#timeline" class="hover:text-champagne transition">Perjalanan</a>
+          <a href="#harapan" class="hover:text-champagne transition">Harapan</a>
+        </nav>
+        <button
+          id="openEditModalBtn"
+          class="text-xs px-3.5 py-2 rounded-full glass-card hover:bg-white/10 text-champagne-light border border-champagne/35 inline-flex items-center gap-1.5 transition cursor-pointer"
+        >
+          <span>✎</span>
+          <span class="hidden sm:inline">Edit &amp; Upload Foto</span>
+          <span class="sm:hidden">Edit</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 3. HERO & LIVE COUNTDOWN -->
+    <section id="hero" class="min-h-[88vh] flex flex-col items-center justify-center text-center px-4 sm:px-6 py-16">
+      <div class="max-w-4xl mx-auto">
+        <p class="uppercase tracking-[0.35em] text-[11px] sm:text-xs text-champagne/85 mb-4">
+          Untuk <span id="heroPartnerName" class="font-semibold text-champagne-light">Sayang</span>, Dari <span id="heroSenderName" class="font-semibold text-champagne-light">Aku</span>
+        </p>
+
+        <h2 class="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-semibold text-gold-shimmer leading-[1.08] mb-5">
+          Menyambut 2027<br />Bersamamu
+        </h2>
+
+        <p id="heroSubtitle" class="text-sm sm:text-base md:text-lg text-rosegold-soft/90 max-w-2xl mx-auto font-light leading-relaxed mb-10">
+          Terima kasih telah menjadi rumah paling hangat sepanjang 2026. Di antara ribuan detik yang berlalu, setiap tawa dan genggaman tanganmu adalah alasan terindah mengapa tahun ini begitu berarti.
+        </p>
+
+        <!-- Countdown Container -->
+        <div id="countdownBox" class="grid grid-cols-4 gap-2.5 sm:gap-5 max-w-xl mx-auto mb-10">
+          <div class="glass-card rounded-2xl p-3 sm:p-5">
+            <div id="cdDays" class="font-serif text-3xl sm:text-5xl font-bold text-champagne-light">00</div>
+            <div class="text-[10px] sm:text-xs uppercase tracking-widest text-rosegold-soft/75 mt-1">Hari</div>
+          </div>
+          <div class="glass-card rounded-2xl p-3 sm:p-5">
+            <div id="cdHours" class="font-serif text-3xl sm:text-5xl font-bold text-champagne-light">00</div>
+            <div class="text-[10px] sm:text-xs uppercase tracking-widest text-rosegold-soft/75 mt-1">Jam</div>
+          </div>
+          <div class="glass-card rounded-2xl p-3 sm:p-5">
+            <div id="cdMinutes" class="font-serif text-3xl sm:text-5xl font-bold text-champagne-light">00</div>
+            <div class="text-[10px] sm:text-xs uppercase tracking-widest text-rosegold-soft/75 mt-1">Menit</div>
+          </div>
+          <div class="glass-card rounded-2xl p-3 sm:p-5">
+            <div id="cdSeconds" class="font-serif text-3xl sm:text-5xl font-bold text-rosegold">00</div>
+            <div class="text-[10px] sm:text-xs uppercase tracking-widest text-rosegold-soft/75 mt-1">Detik</div>
+          </div>
+        </div>
+
+        <!-- Celebration State (Shown when 2027 arrives) -->
+        <div id="celebrationBanner" class="hidden glass-card rounded-3xl px-6 py-5 max-w-lg mx-auto mb-10 border border-champagne/50">
+          <p class="font-serif text-3xl sm:text-4xl text-gold-shimmer font-semibold">
+            Selamat Tahun Baru 2027! 🥂
+          </p>
+          <p class="text-xs sm:text-sm text-rosegold-soft/90 mt-1">
+            Semoga setiap doa kita mekar indah di tahun yang baru ini.
+          </p>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+          <button
+            id="fireworksBtn"
+            class="btn-champagne rounded-full px-7 py-3.5 text-sm font-semibold inline-flex items-center gap-2 cursor-pointer"
+          >
+            <span>🎆</span>
+            <span>Nyalakan Kembang Api</span>
+          </button>
+          <a
+            href="#surat"
+            class="rounded-full px-7 py-3.5 text-sm font-medium glass-card hover:bg-white/10 text-champagne-light border border-champagne/35 inline-flex items-center gap-2 transition"
+          >
+            <span>💌</span>
+            <span>Baca Surat Untukmu</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. GALERI KENANGAN 2026 (POLAROID) -->
+    <section id="galeri" class="max-w-6xl mx-auto px-4 sm:px-6 py-20">
+      <div class="text-center mb-12">
+        <p class="uppercase tracking-[0.3em] text-[11px] text-champagne/80 mb-2">Album Digital</p>
+        <h3 class="font-serif text-4xl sm:text-5xl text-gold-shimmer font-semibold mb-3">Galeri Kenangan 2026</h3>
+        <p class="text-sm text-rosegold-soft/80 max-w-lg mx-auto">
+          Potongan kecil dari perjalanan kita. Kamu bisa mengunggah foto asli kita dan mengubah setiap ceritanya lewat tombol <strong>Edit &amp; Upload Foto</strong>.
+        </p>
+      </div>
+
+      <div id="polaroidGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 sm:gap-8">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- 5. LOVE LETTER & INTERACTIVE ENVELOPE -->
+    <section id="surat" class="max-w-4xl mx-auto px-4 sm:px-6 py-20">
+      <div class="text-center mb-10">
+        <p class="uppercase tracking-[0.3em] text-[11px] text-champagne/80 mb-2">Dari Hati</p>
+        <h3 class="font-serif text-4xl sm:text-5xl text-gold-shimmer font-semibold mb-3">Surat Untukmu</h3>
+        <p class="text-sm text-rosegold-soft/80">Klik segel emas di bawah untuk membuka amplop.</p>
+      </div>
+
+      <div id="envelopeContainer" class="envelope-wrapper max-w-2xl mx-auto">
+        <!-- Closed / Interactive Envelope Box -->
+        <div
+          id="envelopeBox"
+          class="relative rounded-2xl bg-gradient-to-br from-[#f6efe2] via-[#efe3cc] to-[#e4d3b6] text-[#2f231e] shadow-[0_25px_65px_rgba(0,0,0,0.65)] border border-[#d6be93] overflow-hidden cursor-pointer select-none"
+        >
+          <!-- Envelope Top Flap -->
+          <div class="envelope-flap relative z-10 h-28 sm:h-36 bg-gradient-to-b from-[#e8d7b8] to-[#f4ead8] border-b border-[#d5bc92]/60 flex items-center justify-center shadow-sm"
+               style="clip-path: polygon(0 0, 100% 0, 50% 95%);">
+          </div>
+
+          <!-- Wax Seal Button -->
+          <button
+            id="waxSealBtn"
+            type="button"
+            aria-label="Buka Amplop"
+            class="wax-seal absolute top-[74px] sm:top-[96px] left-1/2 -translate-x-1/2 z-20 w-16 h-16 rounded-full flex items-center justify-center text-[#fff5dd] font-serif text-2xl font-bold border-2 border-[#f7e7c4]/60 cursor-pointer"
+          >
+            ♥
+          </button>
+
+          <!-- Letter Preview / Opened Content -->
+          <div class="px-6 sm:px-10 pt-8 pb-10 text-left relative z-0">
+            <div id="letterClosedHint" class="text-center py-6">
+              <p class="font-serif italic text-2xl sm:text-3xl text-[#4a362d]">Untuk <span class="letterPartnerName">Sayang</span>,</p>
+              <p class="text-xs uppercase tracking-[0.25em] text-[#7a5d4f] mt-2">Ketuk untuk membaca surat malam tahun baru</p>
+            </div>
+
+            <div id="letterContent" class="hidden space-y-4">
+              <div class="flex items-center justify-between border-b border-[#d5bc92] pb-3">
+                <p class="font-serif italic text-2xl sm:text-3xl text-[#3b2820]">
+                  Kepada <span class="letterPartnerName">Sayang</span>,
+                </p>
+                <span class="text-xs text-[#7a5d4f]">31 Des 2026</span>
+              </div>
+              <div id="letterBody" class="font-serif text-lg sm:text-xl leading-relaxed text-[#352620] whitespace-pre-line"></div>
+              <div class="pt-4 flex items-center justify-between border-t border-[#d5bc92]/70">
+                <div>
+                  <p class="text-xs text-[#7a5d4f]">Dengan segenap cinta,</p>
+                  <p id="letterSenderName" class="font-serif italic text-2xl text-[#3b2820]">Aku</p>
+                </div>
+                <button
+                  id="editLetterBtn"
+                  type="button"
+                  class="text-xs px-3.5 py-1.5 rounded-full bg-[#3b2820]/10 hover:bg-[#3b2820]/20 text-[#3b2820] transition cursor-pointer"
+                >
+                  ✎ Edit Surat
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. TIMELINE PERJALANAN 2026 -->
+    <section id="timeline" class="max-w-4xl mx-auto px-4 sm:px-6 py-20">
+      <div class="text-center mb-14">
+        <p class="uppercase tracking-[0.3em] text-[11px] text-champagne/80 mb-2">Jejak Langkah</p>
+        <h3 class="font-serif text-4xl sm:text-5xl text-gold-shimmer font-semibold mb-3">Timeline Perjalanan 2026</h3>
+        <p class="text-sm text-rosegold-soft/80">Setiap musim memiliki ceritanya sendiri bersamamu.</p>
+      </div>
+
+      <div class="relative">
+        <!-- Golden Vertical Line -->
+        <div class="absolute left-5 sm:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-champagne/70 to-transparent sm:-translate-x-1/2"></div>
+
+        <div class="space-y-10">
+          <!-- Item 1 -->
+          <div class="relative flex flex-col sm:flex-row sm:items-center">
+            <div class="sm:w-1/2 sm:pr-10 pl-14 sm:pl-0 sm:text-right">
+              <div class="glass-card rounded-2xl p-5 inline-block text-left sm:text-right w-full">
+                <span class="text-[11px] uppercase tracking-[0.2em] text-champagne">Januari 2026</span>
+                <h4 class="font-serif text-2xl text-champagne-light font-semibold mt-1">Awal Tahun yang Hangat</h4>
+                <p class="text-xs sm:text-sm text-rosegold-soft/85 mt-2 leading-relaxed">
+                  Langkah pertama di 2026 dimulai dengan senyum, secangkir kopi hangat, dan obrolan sederhana yang tidak pernah terasa cukup.
+                </p>
+              </div>
+            </div>
+            <div class="absolute left-5 sm:left-1/2 w-4 h-4 rounded-full bg-champagne border-4 border-midnight -translate-x-1/2 shadow-[0_0_16px_rgba(230,199,139,0.9)]"></div>
+            <div class="hidden sm:block sm:w-1/2"></div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="relative flex flex-col sm:flex-row sm:items-center">
+            <div class="hidden sm:block sm:w-1/2"></div>
+            <div class="sm:w-1/2 sm:pl-10 pl-14">
+              <div class="glass-card rounded-2xl p-5 w-full">
+                <span class="text-[11px] uppercase tracking-[0.2em] text-champagne">Pertengahan Tahun</span>
+                <h4 class="font-serif text-2xl text-champagne-light font-semibold mt-1">Tawa &amp; Cerita Tanpa Habis</h4>
+                <p class="text-xs sm:text-sm text-rosegold-soft/85 mt-2 leading-relaxed">
+                  Dari hari-hari penuh kesibukan hingga petualangan singkat akhir pekan, kamu selalu punya cara untuk membuat segalanya terasa lebih ringan.
+                </p>
+              </div>
+            </div>
+            <div class="absolute left-5 sm:left-1/2 w-4 h-4 rounded-full bg-rosegold border-4 border-midnight -translate-x-1/2 shadow-[0_0_16px_rgba(217,155,155,0.9)]"></div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="relative flex flex-col sm:flex-row sm:items-center">
+            <div class="sm:w-1/2 sm:pr-10 pl-14 sm:pl-0 sm:text-right">
+              <div class="glass-card rounded-2xl p-5 inline-block text-left sm:text-right w-full">
+                <span class="text-[11px] uppercase tracking-[0.2em] text-champagne">Akhir Tahun 2026</span>
+                <h4 class="font-serif text-2xl text-champagne-light font-semibold mt-1">Tetap Memilih Bersama</h4>
+                <p class="text-xs sm:text-sm text-rosegold-soft/85 mt-2 leading-relaxed">
+                  Melewati pasang surut, belajar lebih sabar, dan menyadari bahwa rumah terbaik bukanlah sebuah tempat—melainkan saat bersamamu.
+                </p>
+              </div>
+            </div>
+            <div class="absolute left-5 sm:left-1/2 w-4 h-4 rounded-full bg-champagne border-4 border-midnight -translate-x-1/2 shadow-[0_0_16px_rgba(230,199,139,0.9)]"></div>
+            <div class="hidden sm:block sm:w-1/2"></div>
+          </div>
+
+          <!-- Item 4 -->
+          <div class="relative flex flex-col sm:flex-row sm:items-center">
+            <div class="hidden sm:block sm:w-1/2"></div>
+            <div class="sm:w-1/2 sm:pl-10 pl-14">
+              <div class="glass-card rounded-2xl p-5 w-full border border-champagne/45">
+                <span class="text-[11px] uppercase tracking-[0.2em] text-champagne-light">2027 • Babak Baru</span>
+                <h4 class="font-serif text-2xl text-gold-shimmer font-semibold mt-1">Lebih Banyak Mimpi Bersama</h4>
+                <p class="text-xs sm:text-sm text-rosegold-soft/90 mt-2 leading-relaxed">
+                  Semoga 2027 membawa kesehatan, rezeki yang lapang, lebih banyak foto bersama, dan kebahagiaan yang terus bertumbuh untuk kita berdua.
+                </p>
+              </div>
+            </div>
+            <div class="absolute left-5 sm:left-1/2 w-5 h-5 rounded-full bg-champagne-light border-4 border-midnight -translate-x-1/2 shadow-[0_0_22px_rgba(247,231,196,1)]"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. HARAPAN & RESOLUSI 2027 (WISH JAR & FLOATING LANTERNS) -->
+    <section id="harapan" class="max-w-3xl mx-auto px-4 sm:px-6 pt-16 pb-28">
+      <div class="glass-card-strong rounded-3xl p-6 sm:p-10 border border-champagne/30">
+        <div class="text-center mb-8">
+          <p class="uppercase tracking-[0.3em] text-[11px] text-champagne/80 mb-2">Stoples Doa</p>
+          <h3 class="font-serif text-4xl sm:text-5xl text-gold-shimmer font-semibold mb-3">Harapan &amp; Resolusi 2027</h3>
+          <p class="text-sm text-rosegold-soft/80">
+            Tulis harapan kita bersama, centang yang terwujud, atau lepaskan menjadi <strong>lentera terbang</strong> di langit malam.
+          </p>
+        </div>
+
+        <!-- Add Wish Form -->
+        <form id="wishForm" class="flex flex-col sm:flex-row gap-3 mb-7">
+          <input
+            id="wishInput"
+            type="text"
+            maxlength="100"
+            placeholder="Tulis harapan indah untuk 2027..."
+            class="flex-1 rounded-full bg-white/5 border border-champagne/30 px-5 py-3 text-sm text-champagne-light placeholder:text-white/35 focus:outline-none focus:border-champagne transition"
+          />
+          <button
+            type="submit"
+            class="btn-champagne rounded-full px-6 py-3 text-sm font-semibold whitespace-nowrap cursor-pointer"
+          >
+            + Tambah &amp; Terbangkan
+          </button>
+        </form>
+
+        <!-- Wish List -->
+        <ul id="wishList" class="space-y-3 mb-6">
+          <!-- Populated dynamically by JS -->
+        </ul>
+
+        <div class="text-center pt-2">
+          <button
+            id="releaseAllLanternsBtn"
+            type="button"
+            class="text-xs px-5 py-2.5 rounded-full glass-card hover:bg-white/10 text-champagne-light border border-champagne/35 inline-flex items-center gap-2 transition cursor-pointer"
+          >
+            <span>🏮</span>
+            <span>Terbangkan Semua Lentera ke Langit</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 py-8 text-center text-xs text-rosegold-soft/60 px-4">
+      <p class="font-serif italic text-base text-champagne/80 mb-1">Selamat Tahun Baru 2027, Sayang.</p>
+      <p>Dibuat dengan penuh cinta • Setiap data &amp; foto tersimpan aman di perangkatmu.</p>
+    </footer>
+  </div>
+
+  <!-- =========================================================
+       PERSONALIZATION MODAL (Edit Names, Letter & Upload Photos)
+  ========================================================== -->
+  <div id="editModal" class="fixed inset-0 z-[110] hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+    <div class="glass-card-strong rounded-3xl w-full max-w-2xl max-h-[88vh] flex flex-col border border-champagne/35 overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between">
+        <div>
+          <h4 class="font-serif text-2xl text-champagne-light font-semibold">Personalisasi Kenangan</h4>
+          <p class="text-xs text-rosegold-soft/75">Ubah nama, surat, dan upload foto asli kalian (tersimpan lokal).</p>
+        </div>
+        <button id="closeEditModalBtn" class="w-9 h-9 rounded-full hover:bg-white/10 flex items-center justify-center text-xl text-champagne cursor-pointer">×</button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 overflow-y-auto space-y-6 flex-1">
+        <!-- Names & Subtitle -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs text-champagne/85 mb-1.5">Nama Pasangan</label>
+            <input id="inputPartnerName" type="text" class="w-full rounded-xl bg-white/5 border border-white/15 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-champagne" />
+          </div>
+          <div>
+            <label class="block text-xs text-champagne/85 mb-1.5">Nama Pengirim (Kamu)</label>
+            <input id="inputSenderName" type="text" class="w-full rounded-xl bg-white/5 border border-white/15 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-champagne" />
+          </div>
+        </div>
+
+        <!-- Love Letter Textarea -->
+        <div>
+          <label class="block text-xs text-champagne/85 mb-1.5">Isi Surat Malam Tahun Baru</label>
+          <textarea id="inputLetterBody" rows="5" class="w-full rounded-xl bg-white/5 border border-white/15 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-champagne leading-relaxed"></textarea>
+        </div>
+
+        <!-- Gallery Photo Editor -->
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <label class="text-xs text-champagne/85 font-medium">Foto Galeri &amp; Latar Belakang Slideshow (6 Foto)</label>
+            <button id="resetDataBtn" type="button" class="text-[11px] text-rosegold hover:underline cursor-pointer">Reset ke Default</button>
+          </div>
+          <div id="photoEditorList" class="space-y-3">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-6 py-4 border-t border-white/10 flex items-center justify-end gap-3">
+        <button id="cancelEditBtn" class="px-5 py-2.5 rounded-full text-xs text-white/80 hover:bg-white/10 transition cursor-pointer">Batal</button>
+        <button id="saveEditBtn" class="btn-champagne px-6 py-2.5 rounded-full text-xs font-semibold cursor-pointer">Simpan Perubahan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden Audio Element for Custom MP3 Upload -->
+  <audio id="customAudio" loop></audio>
+
+  <script>
+    /* =========================================================
+       DEFAULT DATA & LOCALSTORAGE STATE
+    ========================================================== */
+    const STORAGE_KEY = "newYearWish2027_v1";
+
+    const DEFAULT_PHOTOS = [
+      {
+        url: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=900&q=80",
+        caption: "Setiap langkah terasa lebih tenang saat ada kamu.",
+        date: "Januari 2026",
+        tilt: "-2.2deg",
+      },
+      {
+        url: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=80",
+        caption: "Tertawa lepas sampai lupa waktu.",
+        date: "Maret 2026",
+        tilt: "1.8deg",
+      },
+      {
+        url: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=900&q=80",
+        caption: "Malam penuh cahaya dan doa yang sama.",
+        date: "Mei 2026",
+        tilt: "-1.5deg",
+      },
+      {
+        url: "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=900&q=80",
+        caption: "Sore hangat yang selalu ingin kuulang.",
+        date: "Juli 2026",
+        tilt: "2.4deg",
+      },
+      {
+        url: "https://images.unsplash.com/photo-1494774157365-9e04c6720e47?auto=format&fit=crop&w=900&q=80",
+        caption: "Genggaman kecil yang menguatkan segalanya.",
+        date: "Oktober 2026",
+        tilt: "-2deg",
+      },
+      {
+        url: "https://images.unsplash.com/photo-1467810563316-b5476525c0f9?auto=format&fit=crop&w=900&q=80",
+        caption: "Siap menyambut kembang api 2027 bersamamu.",
+        date: "Desember 2026",
+        tilt: "1.6deg",
+      },
+    ];
+
+    const DEFAULT_STATE = {
+      partnerName: "Sayang",
+      senderName: "Aku",
+      letterBody:
+        "Di malam terakhir tahun 2026 ini, aku cuma ingin berhenti sejenak dan bilang terima kasih.\n\nTerima kasih sudah hadir di hari-hariku yang penuh tawa maupun yang terasa berat. Terima kasih sudah tetap sabar, mendengar cerita-cerita kecilku, dan membuat dunia terasa jauh lebih hangat.\n\nMenjelang 2027, aku tidak berharap semuanya selalu sempurna—aku hanya berharap kita tetap saling menggenggam, tetap saling memilih, dan terus merayakan banyak tahun baru berikutnya bersama.\n\nSelamat Tahun Baru 2027, cintaku.",
+      photos: DEFAULT_PHOTOS,
+      wishes: [
+        { id: 1, text: "Liburan berdua ke tempat yang belum pernah kita kunjungi", done: false },
+        { id: 2, text: "Selalu sehat, bahagia, dan saling mendukung impian masing-masing", done: false },
+        { id: 3, text: "Lebih banyak dinner romantis & foto bareng di 2027", done: false },
+      ],
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const parsed = JSON.parse(raw);
+        return {
+          ...DEFAULT_STATE,
+          ...parsed,
+          photos: Array.isArray(parsed.photos) && parsed.photos.length ? parsed.photos : DEFAULT_PHOTOS,
+          wishes: Array.isArray(parsed.wishes) ? parsed.wishes : DEFAULT_STATE.wishes,
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast("Penyimpanan penuh. Coba gunakan foto berukuran lebih kecil.", "⚠️");
+      }
+    }
+
+    let state = loadState();
+
+    /* =========================================================
+       TOAST HELPER (Replaces alert())
+    ========================================================== */
+    let toastTimer = null;
+    function showToast(msg, icon = "✨") {
+      const toast = document.getElementById("toast");
+      document.getElementById("toastMsg").textContent = msg;
+      document.getElementById("toastIcon").textContent = icon;
+      toast.classList.remove("opacity-0", "translate-y-[-10px]", "pointer-events-none");
+      toast.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-[-10px]", "pointer-events-none");
+        toast.classList.remove("opacity-100", "translate-y-0");
+      }, 2800);
+    }
+
+    /* =========================================================
+       RENDER CONTENT (Names, Slideshow, Gallery, Letter, Wishes)
+    ========================================================== */
+    let currentSlideIdx = 0;
+    let slideInterval = null;
+
+    function renderAll() {
+      // Names
+      document.getElementById("overlayPartnerName").textContent = state.partnerName;
+      document.getElementById("heroPartnerName").textContent = state.partnerName;
+      document.getElementById("heroSenderName").textContent = state.senderName;
+      document.getElementById("letterSenderName").textContent = state.senderName;
+      document.querySelectorAll(".letterPartnerName").forEach((el) => (el.textContent = state.partnerName));
+      document.getElementById("letterBody").textContent = state.letterBody;
+
+      renderSlideshow();
+      renderPolaroids();
+      renderWishes();
+    }
+
+    function renderSlideshow() {
+      const container = document.getElementById("bgSlideshow");
+      container.innerHTML = "";
+      state.photos.forEach((photo, idx) => {
+        const div = document.createElement("div");
+        div.className = "bg-slide" + (idx === 0 ? " active" : "");
+        div.style.backgroundImage = `linear-gradient(135deg, rgba(59,15,34,0.6), rgba(7,11,24,0.75)), url('${photo.url}')`;
+        container.appendChild(div);
+      });
+      currentSlideIdx = 0;
+      clearInterval(slideInterval);
+      slideInterval = setInterval(() => {
+        const slides = container.querySelectorAll(".bg-slide");
+        if (!slides.length) return;
+        slides[currentSlideIdx].classList.remove("active");
+        currentSlideIdx = (currentSlideIdx + 1) % slides.length;
+        slides[currentSlideIdx].classList.add("active");
+      }, 6500);
+    }
+
+    function renderPolaroids() {
+      const grid = document.getElementById("polaroidGrid");
+      grid.innerHTML = "";
+      state.photos.forEach((photo, idx) => {
+        const card = document.createElement("article");
+        card.className = "polaroid cursor-pointer";
+        card.style.transform = `rotate(${photo.tilt || ((idx % 2 === 0 ? -1.8 : 1.8) + "deg")})`;
+        card.innerHTML = `
+          <div class="relative overflow-hidden rounded-[4px] aspect-[4/3] bg-gradient-to-br from-[#3b0f22] via-[#1c1a2e] to-[#0a0f22]">
+            <img
+              src="${photo.url}"
+              alt="${photo.caption}"
+              class="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+              onerror="this.src='https://placehold.co/800x600/2b1322/e6c78b?text=Kenangan+2026';"
+            />
+          </div>
+          <div class="pt-3.5 px-1 text-center">
+            <p class="font-serif italic text-lg leading-snug text-[#2f211c]">"${photo.caption}"</p>
+            <p class="text-[10px] uppercase tracking-[0.22em] text-[#8a6d60] mt-1.5">${photo.date}</p>
+          </div>
+        `;
+        card.addEventListener("click", (e) => {
+          const rect = card.getBoundingClientRect();
+          spawnFirework(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    function renderWishes() {
+      const list = document.getElementById("wishList");
+      list.innerHTML = "";
+      if (!state.wishes.length) {
+        list.innerHTML = `<li class="text-center text-xs text-white/45 py-4">Belum ada harapan ditambahkan. Tulis doa pertamamu di atas ✨</li>`;
+        return;
+      }
+      state.wishes.forEach((wish) => {
+        const li = document.createElement("li");
+        li.className =
+          "flex items-center gap-3 p-3.5 rounded-2xl bg-white/5 border border-white/10 hover:border-champagne/35 transition";
+        li.innerHTML = `
+          <button
+            type="button"
+            data-toggle="${wish.id}"
+            class="w-5 h-5 rounded-full border ${
+              wish.done ? "bg-champagne border-champagne text-midnight" : "border-champagne/60"
+            } flex items-center justify-center text-xs shrink-0 cursor-pointer transition"
+          >
+            ${wish.done ? "✓" : ""}
+          </button>
+          <span class="flex-1 text-sm ${wish.done ? "line-through text-white/45" : "text-champagne-light"}">${wish.text}</span>
+          <button
+            type="button"
+            data-lantern="${wish.id}"
+            title="Lepaskan sebagai lentera"
+            class="text-xs px-2.5 py-1 rounded-full bg-champagne/15 hover:bg-champagne/30 text-champagne-light cursor-pointer transition"
+          >🏮</button>
+          <button
+            type="button"
+            data-del="${wish.id}"
+            title="Hapus"
+            class="text-white/40 hover:text-rosegold text-base px-1 cursor-pointer transition"
+          >×</button>
+        `;
+        li.querySelector("[data-toggle]").addEventListener("click", () => {
+          wish.done = !wish.done;
+          saveState();
+          renderWishes();
+        });
+        li.querySelector("[data-lantern]").addEventListener("click", () => {
+          spawnLantern(wish.text);
+          showToast("Harapan diterbangkan ke langit 2027", "🏮");
+        });
+        li.querySelector("[data-del]").addEventListener("click", () => {
+          state.wishes = state.wishes.filter((w) => w.id !== wish.id);
+          saveState();
+          renderWishes();
+        });
+        list.appendChild(li);
+      });
+    }
+
+    /* =========================================================
+       COUNTDOWN TO 2027
+    ========================================================== */
+    const TARGET_DATE = new Date("2027-01-01T00:00:00+07:00").getTime();
+    let celebrationTriggered = false;
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = TARGET_DATE - now;
+
+      if (diff <= 0) {
+        document.getElementById("countdownBox").classList.add("hidden");
+        document.getElementById("celebrationBanner").classList.remove("hidden");
+        if (!celebrationTriggered) {
+          celebrationTriggered = true;
+          for (let i = 0; i < 4; i++) {
+            setTimeout(() => {
+              spawnFirework(
+                window.innerWidth * (0.2 + Math.random() * 0.6),
+                window.innerHeight * (0.18 + Math.random() * 0.35)
+              );
+            }, i * 350);
+          }
+        }
+        return;
+      }
+
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("cdDays").textContent = String(d).padStart(2, "0");
+      document.getElementById("cdHours").textContent = String(h).padStart(2, "0");
+      document.getElementById("cdMinutes").textContent = String(m).padStart(2, "0");
+      document.getElementById("cdSeconds").textContent = String(s).padStart(2, "0");
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    /* =========================================================
+       WEB AUDIO ROMANTIC PIANO SYNTH + CUSTOM MP3 PLAYER
+    ========================================================== */
+    let audioCtx = null;
+    let masterGain = null;
+    let synthTimer = null;
+    let isPlaying = false;
+    let usingCustomAudio = false;
+    let currentTrackIdx = 0;
+
+    const customAudio = document.getElementById("customAudio");
+    const tracks = [
+      {
+        name: "Melodi Malam Tahun Baru",
+        sub: "Ambient Piano • Web Audio",
+        notes: [261.63, 329.63, 392.0, 493.88, 392.0, 329.63, 293.66, 349.23, 440.0, 523.25, 440.0, 349.23],
+        tempo: 680,
+      },
+      {
+        name: "Alunan Rindu",
+        sub: "Warm Music Box • Web Audio",
+        notes: [220.0, 261.63, 329.63, 392.0, 329.63, 261.63, 196.0, 246.94, 293.66, 392.0, 329.63, 246.94],
+        tempo: 780,
+      },
+      {
+        name: "Harapan 2027",
+        sub: "Soft Pad • Web Audio",
+        notes: [293.66, 369.99, 440.0, 587.33, 493.88, 440.0, 329.63, 415.3, 493.88, 554.37, 440.0, 369.99],
+        tempo: 620,
+      },
+    ];
+    let noteStep = 0;
+
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = parseFloat(document.getElementById("volumeSlider").value) * 0.35;
+        masterGain.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+    }
+
+    function playSoftPianoNote(freq, duration = 2.6) {
+      if (!audioCtx || !masterGain) return;
+      const now = audioCtx.currentTime;
+
+      const osc1 = audioCtx.createOscillator();
+      const osc2 = audioCtx.createOscillator();
+      const noteGain = audioCtx.createGain();
+
+      osc1.type = "sine";
+      osc1.frequency.setValueAtTime(freq, now);
+      osc2.type = "triangle";
+      osc2.frequency.setValueAtTime(freq * 2, now);
+
+      const overtoneGain = audioCtx.createGain();
+      overtoneGain.gain.value = 0.08;
+
+      noteGain.gain.setValueAtTime(0.0001, now);
+      noteGain.gain.exponentialRampToValueAtTime(0.28, now + 0.06);
+      noteGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      osc1.connect(noteGain);
+      osc2.connect(overtoneGain);
+      overtoneGain.connect(noteGain);
+      noteGain.connect(masterGain);
+
+      osc1.start(now);
+      osc2.start(now);
+      osc1.stop(now + duration + 0.1);
+      osc2.stop(now + duration + 0.1);
+    }
+
+    function startSynthLoop() {
+      clearInterval(synthTimer);
+      const track = tracks[currentTrackIdx];
+      document.getElementById("trackTitle").textContent = track.name;
+      document.getElementById("trackSub").textContent = track.sub;
+      synthTimer = setInterval(() => {
+        if (!isPlaying || usingCustomAudio) return;
+        const freq = track.notes[noteStep % track.notes.length];
+        playSoftPianoNote(freq, 2.8);
+        if (noteStep % 4 === 0) {
+          playSoftPianoNote(freq * 0.5, 4.0);
+        }
+        noteStep++;
+      }, track.tempo);
+    }
+
+    function setPlayingUI(playing) {
+      isPlaying = playing;
+      document.getElementById("playIcon").classList.toggle("hidden", playing);
+      document.getElementById("pauseIcon").classList.toggle("hidden", !playing);
+      document.getElementById("equalizer").classList.toggle("eq-paused", !playing);
+    }
+
+    function toggleMusic() {
+      if (usingCustomAudio) {
+        if (customAudio.paused) {
+          customAudio.play().then(() => setPlayingUI(true)).catch(() => {});
+        } else {
+          customAudio.pause();
+          setPlayingUI(false);
+        }
+        return;
+      }
+      initAudio();
+      if (!isPlaying) {
+        setPlayingUI(true);
+        startSynthLoop();
+      } else {
+        setPlayingUI(false);
+        clearInterval(synthTimer);
+      }
+    }
+
+    document.getElementById("playPauseBtn").addEventListener("click", toggleMusic);
+    document.getElementById("togglePlayerMore").addEventListener("click", () => {
+      document.getElementById("playerMore").classList.toggle("hidden");
+    });
+
+    document.getElementById("volumeSlider").addEventListener("input", (e) => {
+      const val = parseFloat(e.target.value);
+      customAudio.volume = val;
+      if (masterGain && audioCtx) {
+        masterGain.gain.setTargetAtTime(val * 0.35, audioCtx.currentTime, 0.05);
+      }
+    });
+
+    document.querySelectorAll(".track-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        usingCustomAudio = false;
+        customAudio.pause();
+        currentTrackIdx = parseInt(btn.dataset.track, 10);
+        noteStep = 0;
+        document.querySelectorAll(".track-btn").forEach((b) => {
+          b.className = "track-btn text-[10px] py-1.5 px-2 rounded-lg bg-white/5 text-white/75 border border-white/10 hover:border-champagne/30 truncate cursor-pointer";
+        });
+        btn.className = "track-btn text-[10px] py-1.5 px-2 rounded-lg bg-champagne/20 text-champagne-light border border-champagne/40 truncate cursor-pointer";
+        initAudio();
+        setPlayingUI(true);
+        startSynthLoop();
+        showToast(`Memutar: ${tracks[currentTrackIdx].name}`, "🎵");
+      });
+    });
+
+    document.getElementById("customAudioInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      customAudio.src = url;
+      customAudio.volume = parseFloat(document.getElementById("volumeSlider").value);
+      usingCustomAudio = true;
+      clearInterval(synthTimer);
+      document.getElementById("trackTitle").textContent = file.name.replace(/\.[^/.]+$/, "");
+      document.getElementById("trackSub").textContent = "Lagu Pilihan Kalian";
+      customAudio.play().then(() => {
+        setPlayingUI(true);
+        showToast("Lagu pilihan berhasil diputar!", "🎶");
+      }).catch(() => {});
+    });
+
+    /* =========================================================
+       HTML5 CANVAS ENGINE: Stars, Bokeh, Fireworks & Wish Lanterns
+    ========================================================== */
+    const canvas = document.getElementById("skyCanvas");
+    const ctx = canvas.getContext("2d");
+    let width = 0;
+    let height = 0;
+
+    let stars = [];
+    let particles = [];
+    let lanterns = [];
+
+    function resizeCanvas() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      stars = Array.from({ length: Math.min(110, Math.floor((width * height) / 14000)) }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 1.6 + 0.3,
+        alpha: Math.random(),
+        speed: Math.random() * 0.015 + 0.004,
+      }));
+    }
+
+    const FIREWORK_COLORS = ["#f7e7c4", "#e6c78b", "#d99b9b", "#f1cfcf", "#ffd97d", "#ffffff"];
+
+    function spawnFirework(x, y) {
+      const count = 42 + Math.floor(Math.random() * 20);
+      const baseColor = FIREWORK_COLORS[Math.floor(Math.random() * FIREWORK_COLORS.length)];
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.12;
+        const speed = Math.random() * 4.5 + 1.4;
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          decay: Math.random() * 0.016 + 0.011,
+          size: Math.random() * 2.5 + 1,
+          color: Math.random() > 0.35 ? baseColor : "#fff5dd",
+        });
+      }
+    }
+
+    function spawnLantern(label = "") {
+      lanterns.push({
+        x: width * (0.12 + Math.random() * 0.76),
+        y: height + 30,
+        vy: Math.random() * 0.55 + 0.55,
+        swayOffset: Math.random() * Math.PI * 2,
+        size: 16 + Math.random() * 10,
+        label: label.length > 26 ? label.slice(0, 26) + "…" : label,
+      });
+    }
+
+    function animateSky() {
+      ctx.clearRect(0, 0, width, height);
+
+      // Twinkling Stars
+      for (const s of stars) {
+        s.alpha += s.speed;
+        const opacity = 0.25 + Math.abs(Math.sin(s.alpha)) * 0.75;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(247, 231, 196, ${opacity})`;
+        ctx.fill();
+      }
+
+      // Fireworks Particles
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.045;
+        p.vx *= 0.985;
+        p.alpha -= p.decay;
+        if (p.alpha <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.globalAlpha = p.alpha;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = p.color;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Floating Wish Lanterns
+      for (let i = lanterns.length - 1; i >= 0; i--) {
+        const l = lanterns[i];
+        l.y -= l.vy;
+        l.swayOffset += 0.015;
+        const drawX = l.x + Math.sin(l.swayOffset) * 14;
+        if (l.y < -60) {
+          lanterns.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        const grad = ctx.createRadialGradient(drawX, l.y, 2, drawX, l.y, l.size * 1.8);
+        grad.addColorStop(0, "rgba(255, 240, 195, 0.95)");
+        grad.addColorStop(0.5, "rgba(230, 168, 92, 0.45)");
+        grad.addColorStop(1, "rgba(230, 168, 92, 0)");
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(drawX, l.y, l.size * 1.8, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "rgba(255, 224, 150, 0.92)";
+        ctx.beginPath();
+        ctx.roundRect(drawX - l.size * 0.45, l.y - l.size * 0.6, l.size * 0.9, l.size * 1.1, 5);
+        ctx.fill();
+
+        if (l.label) {
+          ctx.font = "11px 'Plus Jakarta Sans', sans-serif";
+          ctx.fillStyle = "rgba(247, 231, 196, 0.82)";
+          ctx.textAlign = "center";
+          ctx.fillText(l.label, drawX, l.y + l.size * 1.25);
+        }
+        ctx.restore();
+      }
+
+      requestAnimationFrame(animateSky);
+    }
+
+    window.addEventListener("resize", resizeCanvas);
+
+    // Click anywhere on background to launch firework spark
+    document.addEventListener("click", (e) => {
+      if (e.target.closest("button, a, input, textarea, label, #editModal, #musicPlayer, #welcomeOverlay")) {
+        return;
+      }
+      spawnFirework(e.clientX, e.clientY);
+    });
+
+    document.getElementById("fireworksBtn").addEventListener("click", () => {
+      for (let i = 0; i < 3; i++) {
+        setTimeout(() => {
+          spawnFirework(
+            width * (0.2 + Math.random() * 0.6),
+            height * (0.18 + Math.random() * 0.38)
+          );
+        }, i * 260);
+      }
+    });
+
+    /* =========================================================
+       WELCOME OVERLAY
+    ========================================================== */
+    document.getElementById("enterBtn").addEventListener("click", () => {
+      const overlay = document.getElementById("welcomeOverlay");
+      overlay.classList.add("opacity-0", "pointer-events-none");
+      setTimeout(() => overlay.remove(), 950);
+
+      initAudio();
+      setPlayingUI(true);
+      startSynthLoop();
+      for (let i = 0; i < 3; i++) {
+        setTimeout(() => {
+          spawnFirework(width * (0.25 + Math.random() * 0.5), height * (0.2 + Math.random() * 0.3));
+        }, i * 320);
+      }
+    });
+
+    /* =========================================================
+       INTERACTIVE ENVELOPE
+    ========================================================== */
+    const envelopeBox = document.getElementById("envelopeBox");
+    let envelopeOpened = false;
+
+    function openEnvelope() {
+      if (envelopeOpened) return;
+      envelopeOpened = true;
+      envelopeBox.classList.add("envelope-open");
+      document.getElementById("letterClosedHint").classList.add("hidden");
+      document.getElementById("letterContent").classList.remove("hidden");
+      const rect = envelopeBox.getBoundingClientRect();
+      spawnFirework(rect.left + rect.width / 2, rect.top + 40);
+    }
+    envelopeBox.addEventListener("click", (e) => {
+      if (e.target.closest("#editLetterBtn")) return;
+      openEnvelope();
+    });
+
+    /* =========================================================
+       WISH JAR FORM
+    ========================================================== */
+    document.getElementById("wishForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("wishInput");
+      const text = input.value.trim();
+      if (!text) return;
+      state.wishes.unshift({ id: Date.now(), text, done: false });
+      saveState();
+      renderWishes();
+      spawnLantern(text);
+      input.value = "";
+      showToast("Harapan disimpan & diterbangkan!", "🏮");
+    });
+
+    document.getElementById("releaseAllLanternsBtn").addEventListener("click", () => {
+      if (!state.wishes.length) {
+        showToast("Tambahkan minimal 1 harapan terlebih dahulu.", "✨");
+        return;
+      }
+      state.wishes.forEach((w, i) => {
+        setTimeout(() => spawnLantern(w.text), i * 500);
+      });
+      showToast("Semua lentera harapan sedang terbang ke langit!", "🏮");
+    });
+
+    /* =========================================================
+       PERSONALIZATION MODAL (Edit Names, Letter, Upload Photos)
+    ========================================================== */
+    const editModal = document.getElementById("editModal");
+    let draftPhotos = [];
+
+    function openEditModal() {
+      document.getElementById("inputPartnerName").value = state.partnerName;
+      document.getElementById("inputSenderName").value = state.senderName;
+      document.getElementById("inputLetterBody").value = state.letterBody;
+      draftPhotos = JSON.parse(JSON.stringify(state.photos));
+      renderPhotoEditor();
+      editModal.classList.remove("hidden");
+      editModal.classList.add("flex");
+    }
+
+    function closeEditModal() {
+      editModal.classList.add("hidden");
+      editModal.classList.remove("flex");
+    }
+
+    function renderPhotoEditor() {
+      const container = document.getElementById("photoEditorList");
+      container.innerHTML = "";
+      draftPhotos.forEach((p, idx) => {
+        const row = document.createElement("div");
+        row.className = "flex flex-col sm:flex-row gap-3 p-3 rounded-2xl bg-white/5 border border-white/10";
+        row.innerHTML = `
+          <div class="w-full sm:w-24 h-24 rounded-xl overflow-hidden bg-black/40 shrink-0 relative group">
+            <img id="previewImg-${idx}" src="${p.url}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/300x300/2b1322/e6c78b?text=Foto';" />
+            <label class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 flex items-center justify-center text-[10px] text-champagne-light cursor-pointer transition text-center px-1">
+              Ganti Foto
+              <input type="file" accept="image/*" data-photo-idx="${idx}" class="hidden photo-upload-input" />
+            </label>
+          </div>
+          <div class="flex-1 space-y-2">
+            <input
+              type="text"
+              data-cap-idx="${idx}"
+              value="${p.caption.replace(/"/g, "&quot;")}"
+              placeholder="Caption kenangan..."
+              class="w-full rounded-lg bg-white/5 border border-white/15 px-3 py-1.5 text-xs text-white focus:outline-none focus:border-champagne"
+            />
+            <div class="flex items-center gap-2">
+              <input
+                type="text"
+                data-date-idx="${idx}"
+                value="${p.date.replace(/"/g, "&quot;")}"
+                placeholder="Bulan / Tanggal..."
+                class="flex-1 rounded-lg bg-white/5 border border-white/15 px-3 py-1.5 text-xs text-white focus:outline-none focus:border-champagne"
+              />
+              <label class="text-[11px] px-3 py-1.5 rounded-lg bg-champagne/20 hover:bg-champagne/30 text-champagne-light cursor-pointer whitespace-nowrap">
+                Upload
+                <input type="file" accept="image/*" data-photo-idx="${idx}" class="hidden photo-upload-input" />
+              </label>
+            </div>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+
+      container.querySelectorAll(".photo-upload-input").forEach((input) => {
+        input.addEventListener("change", (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const idx = parseInt(input.dataset.photoIdx, 10);
+          const reader = new FileReader();
+          reader.onload = () => {
+            draftPhotos[idx].url = reader.result;
+            const img = document.getElementById(`previewImg-${idx}`);
+            if (img) img.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      });
+      container.querySelectorAll("[data-cap-idx]").forEach((inp) => {
+        inp.addEventListener("input", () => {
+          draftPhotos[parseInt(inp.dataset.capIdx, 10)].caption = inp.value;
+        });
+      });
+      container.querySelectorAll("[data-date-idx]").forEach((inp) => {
+        inp.addEventListener("input", () => {
+          draftPhotos[parseInt(inp.dataset.dateIdx, 10)].date = inp.value;
+        });
+      });
+    }
+
+    document.getElementById("openEditModalBtn").addEventListener("click", openEditModal);
+    document.getElementById("editLetterBtn").addEventListener("click", openEditModal);
+    document.getElementById("closeEditModalBtn").addEventListener("click", closeEditModal);
+    document.getElementById("cancelEditBtn").addEventListener("click", closeEditModal);
+
+    document.getElementById("saveEditBtn").addEventListener("click", () => {
+      state.partnerName = document.getElementById("inputPartnerName").value.trim() || "Sayang";
+      state.senderName = document.getElementById("inputSenderName").value.trim() || "Aku";
+      state.letterBody = document.getElementById("inputLetterBody").value.trim() || DEFAULT_STATE.letterBody;
+      state.photos = draftPhotos;
+      saveState();
+      renderAll();
+      closeEditModal();
+      showToast("Semua perubahan & foto berhasil disimpan!", "💖");
+    });
+
+    document.getElementById("resetDataBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      draftPhotos = JSON.parse(JSON.stringify(DEFAULT_STATE.photos));
+      renderAll();
+      renderPhotoEditor();
+      showToast("Data dikembalikan ke awal.", "↺");
+    });
+
+    /* =========================================================
+       INIT ON LOAD
+    ========================================================== */
+    window.onload = () => {
+      resizeCanvas();
+      animateSky();
+      renderAll();
+    };
+  </script>
+</body>
+</html>
